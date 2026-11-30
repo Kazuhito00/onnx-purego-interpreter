@@ -1,0 +1,46 @@
+{
+  "method": {
+    "objective": "quantile",
+    "alpha": 0.25,
+    "num_leaves": 7,
+    "min_child_samples": 5,
+    "overestimate_penalty": 3,
+    "underestimate_penalty": 1
+  },
+  "teacher_size_counts": {
+    "15": 44,
+    "32": 5,
+    "20": 6,
+    "17": 15,
+    "27": 11,
+    "18": 17,
+    "16": 24,
+    "22": 7,
+    "28": 7,
+    "34": 4,
+    "35": 5,
+    "21": 12,
+    "26": 8,
+    "30": 3,
+    "29": 4,
+    "19": 17,
+    "24": 5,
+    "37": 5,
+    "31": 4,
+    "23": 6,
+    "39": 4,
+    "40": 1,
+    "38": 1,
+    "36": 2,
+    "33": 2,
+    "25": 3
+  },
+  "training_fit": {
+    "sets": 222,
+    "mean_error": -3.7041624851045425,
+    "mean_absolute_error": 3.831066547984712,
+    "overestimate_rate": 0.04504504504504504,
+    "underestimate_rate": 0.49099099099099097
+  },
+  "note": "Training fit only; held-out deck sizes and battle results determine generalization."
+}

@@ -37,6 +37,7 @@ go.work.sum
 
 # Python virtual environment
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -49,6 +50,7 @@ testdata/.tmp_ultralytics_export/
 
 # ONNX model files (download via testdata scripts)
 testdata/ops/
+testdata/ml/
 testdata/models/
 testdata/.cache_pinto/
 

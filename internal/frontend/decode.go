@@ -104,6 +104,13 @@ func convertAttr(attr *onnxpb.AttributeProto) AttrValue {
 		return AttrInts{Value: attr.GetInts()}
 	case onnxpb.AttributeProto_FLOATS:
 		return AttrFloats{Value: attr.GetFloats()}
+	case onnxpb.AttributeProto_STRINGS:
+		raw := attr.GetStrings()
+		ss := make([]string, len(raw))
+		for i, b := range raw {
+			ss[i] = string(b)
+		}
+		return AttrStrings{Value: ss}
 	case onnxpb.AttributeProto_TENSOR:
 		if tp := attr.GetT(); tp != nil {
 			return AttrTensor{Value: convertTensorProto(tp)}

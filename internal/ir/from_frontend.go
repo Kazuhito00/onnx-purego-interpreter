@@ -74,6 +74,8 @@ func convertAttrValue(attr frontend.AttrValue) AttrValue {
 		return AttrString{Value: a.Value}
 	case frontend.AttrInts:
 		return AttrInts{Value: append([]int64(nil), a.Value...)}
+	case frontend.AttrStrings:
+		return AttrStrings{Value: append([]string(nil), a.Value...)}
 	case frontend.AttrFloats:
 		return AttrFloats{Value: append([]float32(nil), a.Value...)}
 	case frontend.AttrTensor:

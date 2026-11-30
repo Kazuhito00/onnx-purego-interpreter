@@ -1,0 +1,370 @@
+{
+  "run_id": "6b3125cba7c34346926f6fb97b58aefa",
+  "adopted_at": "2026-11-30T02:17:54.805438+00:00",
+  "reason": "Explicit user adoption after verified item-only change in an item-free training/evaluation run.",
+  "source_model_path": "runs\\6b3125cba7c34346926f6fb97b58aefa\\learning\\models\\iteration-8",
+  "source_compatibility": "08aed04f67769aa97d632b9f7f583454bd0353c66105e6b35ba9f61084a2ca4b",
+  "current_compatibility": "3c8c842ba41b5ffee2eadee64e2bee8959ecf94d1c536829bf684f20e6b72e9d",
+  "changes": [
+    {
+      "kind": "items",
+      "id": "medical_box",
+      "before": {
+        "id": "medical_box",
+        "rarity": "common",
+        "hooks": [
+          {
+            "timing": "turn_start",
+            "conditions": {
+              "hp_pct": {
+                "max": 30
+              }
+            },
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 30
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "medical_box",
+        "rarity": "common",
+        "hooks": [
+          {
+            "timing": "turn_start",
+            "conditions": {
+              "hp_pct": {
+                "max": 30
+              }
+            },
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "prediction_checks": [
+    {
+      "owned_id": "9fdb395f20621aadf1d43a96e5c38cbb1b6915a3d808309ccfe3abe3df1cf8f9",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 15
+    },
+    {
+      "owned_id": "cb124484ac1abadea623aa59233219e29f310a6a7ed664540514cf7c3e1c0dd3",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "15ddb0e8b2973cf353391e307a085d333ed1fc9bb799025ff46f50da3d67df08",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "4a73abd53911c809e1605af5785c295f3ed8400fe79465788b7d5d263813095e",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 17
+    },
+    {
+      "owned_id": "e98b82ddbc9a938f491fd95a3716cb5acf2963efffd5b289fd403874fc9c02ad",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 15
+    },
+    {
+      "owned_id": "58b4bb640a88cf53fa23f772844259f299f86115ac071a58ae97e009ef78349a",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "b4095409cbe2c384dc61b9954b5ce9d00daadadb36404ede3d9224d3ada6c374",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "dcaf704e5b645c0e4ad7ae73ba8e6e283a1444d96eb1ba27e4a8d51688d321c9",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 17
+    },
+    {
+      "owned_id": "3852b9b12124a059bceb92c5ed34031df1c30f47f2324efa320f6f5f12b124a2",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 16
+    },
+    {
+      "owned_id": "35eadfc3d13319e7aff9158f3249f6605c0bf9d18dfc180c631c7d38d57bb200",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "868c784ff234b46cfd3c17c8e209752a36da06618ebdaa0c04ac0525a42a345c",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "31bcf6bd7e5f4108e93cb2512d2e1ef4b0220ec4865f49469eae96247dadffe5",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "c28afaffd80fbdba25edeb4c677a037dce992ff2921af917d9952624f898a383",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 15
+    },
+    {
+      "owned_id": "8b978330c862ea46905104ec79ab61e656da61042218063882d536c92266f1a5",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "f3d3fb4a3cd962426b0059d4d008540b41611913eda04c2554f99e2abcb92006",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "27be881fdb0a42102dbaa4e654f764f578a68b4b38515b4a6c6198579e31634c",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 18
+    },
+    {
+      "owned_id": "8575084e65251e22fdf72c1a9202095a318a87fa60a204144df7856af428114c",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 15
+    },
+    {
+      "owned_id": "acdaa1a26decf602cf2b0b2e839f4c9b166f630355b54a4b194cc5043ac245dc",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "fa0fed5758053b0329f62fbbd0fa57a3e619aac9b44d16bdb7020bd66a3405c3",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "e510738cf54d71009b2b722d7eee9c182e6ddaec6e280eaf7a2ac44cc158e6b5",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 17
+    },
+    {
+      "owned_id": "484a8e59601d4f8d6b3ed7f02e17895936da427cf7d676ac0aa3f08b71a76259",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 20
+    },
+    {
+      "owned_id": "9f27f29ac5a8637e3dc1459e8f6330d620a04da49a7b278aff9946f5c9a409a8",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 22
+    },
+    {
+      "owned_id": "b3549569ed54f0c3ace189109dc5ed6367341274b61763206bc3bcf032d58b32",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 16
+    },
+    {
+      "owned_id": "7eec1d3b63e846fb7512145ce8d116069ee60f6131f7677119a6303c898cf7fc",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 17
+    },
+    {
+      "owned_id": "2582b660f247aea85d57b77f6a72bdd6dc61ef8c70ce789ddda1e19801fb8910",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    },
+    {
+      "owned_id": "84d5da9ef9d59223061facd9ec10675f91c5734aaea32ed09b920ce5f5e78519",
+      "identical_prediction": true,
+      "legal": true,
+      "onnx_parity": true,
+      "deck_size": 19
+    }
+  ],
+  "final": {
+    "sets": 10,
+    "legal_rate": 1.0,
+    "ai_win_rate": 0.9213333333333333,
+    "teacher_win_rate": 0.8236666666666667,
+    "gap": -0.09766666666666665,
+    "ai_ko_win_rate": 0.8803333333333333,
+    "ai_turn_limit_win_rate": 0.041,
+    "teacher_ko_win_rate": 0.7836666666666667,
+    "teacher_turn_limit_win_rate": 0.04,
+    "deck_size": {
+      "sets": 10,
+      "mean_error": -5.9,
+      "mean_absolute_error": 7.1,
+      "overestimate_rate": 0.2,
+      "underestimate_rate": 0.5
+    },
+    "groups": {
+      "small": {
+        "sets": 2,
+        "legal_rate": 1.0,
+        "ai_win_rate": 0.9466666666666667,
+        "teacher_win_rate": 0.955,
+        "gap": 0.008333333333333304,
+        "ai_ko_win_rate": 0.9466666666666667,
+        "ai_turn_limit_win_rate": 0.0,
+        "teacher_ko_win_rate": 0.955,
+        "teacher_turn_limit_win_rate": 0.0,
+        "deck_size": {
+          "sets": 2,
+          "mean_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "overestimate_rate": 0.0,
+          "underestimate_rate": 0.0
+        }
+      },
+      "medium": {
+        "sets": 2,
+        "legal_rate": 1.0,
+        "ai_win_rate": 0.8283333333333334,
+        "teacher_win_rate": 0.7933333333333333,
+        "gap": -0.034999999999999976,
+        "ai_ko_win_rate": 0.6416666666666666,
+        "ai_turn_limit_win_rate": 0.18666666666666668,
+        "teacher_ko_win_rate": 0.72,
+        "teacher_turn_limit_win_rate": 0.07333333333333333,
+        "deck_size": {
+          "sets": 2,
+          "mean_error": -10.0,
+          "mean_absolute_error": 12.0,
+          "overestimate_rate": 0.5,
+          "underestimate_rate": 0.5
+        }
+      },
+      "large": {
+        "sets": 2,
+        "legal_rate": 1.0,
+        "ai_win_rate": 0.995,
+        "teacher_win_rate": 0.845,
+        "gap": -0.14999999999999997,
+        "ai_ko_win_rate": 0.995,
+        "ai_turn_limit_win_rate": 0.0,
+        "teacher_ko_win_rate": 0.845,
+        "teacher_turn_limit_win_rate": 0.0,
+        "deck_size": {
+          "sets": 2,
+          "mean_error": -8.5,
+          "mean_absolute_error": 12.5,
+          "overestimate_rate": 0.5,
+          "underestimate_rate": 0.5
+        }
+      },
+      "biased": {
+        "sets": 2,
+        "legal_rate": 1.0,
+        "ai_win_rate": 0.8366666666666667,
+        "teacher_win_rate": 0.6633333333333333,
+        "gap": -0.17333333333333328,
+        "ai_ko_win_rate": 0.8183333333333334,
+        "ai_turn_limit_win_rate": 0.018333333333333333,
+        "teacher_ko_win_rate": 0.6633333333333333,
+        "teacher_turn_limit_win_rate": 0.0,
+        "deck_size": {
+          "sets": 2,
+          "mean_error": -10.0,
+          "mean_absolute_error": 10.0,
+          "overestimate_rate": 0.0,
+          "underestimate_rate": 1.0
+        }
+      },
+      "full_one": {
+        "sets": 1,
+        "legal_rate": 1.0,
+        "ai_win_rate": 1.0,
+        "teacher_win_rate": 0.8133333333333334,
+        "gap": -0.18666666666666665,
+        "ai_ko_win_rate": 1.0,
+        "ai_turn_limit_win_rate": 0.0,
+        "teacher_ko_win_rate": 0.56,
+        "teacher_turn_limit_win_rate": 0.25333333333333335,
+        "deck_size": {
+          "sets": 1,
+          "mean_error": 0.0,
+          "mean_absolute_error": 0.0,
+          "overestimate_rate": 0.0,
+          "underestimate_rate": 0.0
+        }
+      },
+      "full_cap": {
+        "sets": 1,
+        "legal_rate": 1.0,
+        "ai_win_rate": 1.0,
+        "teacher_win_rate": 0.91,
+        "gap": -0.08999999999999997,
+        "ai_ko_win_rate": 1.0,
+        "ai_turn_limit_win_rate": 0.0,
+        "teacher_ko_win_rate": 0.91,
+        "teacher_turn_limit_win_rate": 0.0,
+        "deck_size": {
+          "sets": 1,
+          "mean_error": -2.0,
+          "mean_absolute_error": 2.0,
+          "overestimate_rate": 0.0,
+          "underestimate_rate": 1.0
+        }
+      }
+    },
+    "passed": true,
+    "criterion": "observed mean win-rate deficit <= 5 percentage points, overall and every group; legal rate 100%",
+    "note": "有限の試行での実測判定。母集団の勝率差を統計的に保証するものではありません。"
+  },
+  "previous_active_run": "c8f2c76c927944abb08dacdfff670bff"
+}

@@ -1661,6 +1661,174 @@ def gen_expand_int64():
                    run_ort(model, {"X": x, "shape": shape}))
 
 
+def _ml_model(node, in_shape, outputs):
+    graph = helper.make_graph(
+        [node], node.op_type.lower(),
+        [helper.make_tensor_value_info("X", TensorProto.FLOAT, in_shape)],
+        outputs,
+    )
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13), helper.make_opsetid("ai.onnx.ml", 1)])
+    model.ir_version = 8
+    return model
+
+
+def _random_forest_attrs(rng, n_trees, n_features, leaf_prefix, n_targets, one_target_per_leaf=False):
+    """Random complete depth-2 trees (3 internal nodes, 4 leaves each) with mixed branch modes."""
+    modes_pool = ["BRANCH_LEQ", "BRANCH_LT", "BRANCH_GTE", "BRANCH_GT", "BRANCH_EQ", "BRANCH_NEQ"]
+    a = {k: [] for k in ["nodes_treeids", "nodes_nodeids", "nodes_featureids", "nodes_values", "nodes_modes",
+                         "nodes_truenodeids", "nodes_falsenodeids", "nodes_missing_value_tracks_true",
+                         leaf_prefix + "_treeids", leaf_prefix + "_nodeids", leaf_prefix + "_ids", leaf_prefix + "_weights"]}
+    for t in range(n_trees):
+        layout = [(0, 1, 2), (1, 3, 4), (2, 5, 6)]
+        for nid, tr, fa in layout:
+            a["nodes_treeids"].append(t); a["nodes_nodeids"].append(nid)
+            a["nodes_featureids"].append(int(rng.integers(0, n_features)))
+            a["nodes_values"].append(float(np.round(rng.normal(), 2)))
+            a["nodes_modes"].append(str(rng.choice(modes_pool)))
+            a["nodes_truenodeids"].append(tr); a["nodes_falsenodeids"].append(fa)
+            a["nodes_missing_value_tracks_true"].append(int(rng.integers(0, 2)))
+        for nid in (3, 4, 5, 6):
+            a["nodes_treeids"].append(t); a["nodes_nodeids"].append(nid)
+            a["nodes_featureids"].append(0); a["nodes_values"].append(0.0)
+            a["nodes_modes"].append("LEAF")
+            a["nodes_truenodeids"].append(0); a["nodes_falsenodeids"].append(0)
+            a["nodes_missing_value_tracks_true"].append(0)
+            targets = [int(rng.integers(0, n_targets))] if one_target_per_leaf else range(n_targets)
+            for c in targets:
+                a[leaf_prefix + "_treeids"].append(t); a[leaf_prefix + "_nodeids"].append(nid)
+                a[leaf_prefix + "_ids"].append(c)
+                a[leaf_prefix + "_weights"].append(float(np.round(rng.normal(), 3)))
+    return a
+
+
+def gen_tree_ensemble_regressor():
+    rng = np.random.default_rng(1)
+    x = np.round(rng.normal(size=(8, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 6, 5, "target", 2)
+    node = helper.make_node("TreeEnsembleRegressor", ["X"], ["Y"], domain="ai.onnx.ml",
+                            n_targets=2, base_values=[0.5, -0.25], post_transform="NONE", **attrs)
+    model = _ml_model(node, [8, 5], [helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)])
+    save_test_case("tree_ensemble_regressor", model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def gen_tree_ensemble_regressor_average():
+    rng = np.random.default_rng(2)
+    x = np.round(rng.normal(size=(8, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 5, 5, "target", 1)
+    node = helper.make_node("TreeEnsembleRegressor", ["X"], ["Y"], domain="ai.onnx.ml",
+                            n_targets=1, aggregate_function="AVERAGE", **attrs)
+    model = _ml_model(node, [8, 5], [helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)])
+    save_test_case("tree_ensemble_regressor_average", model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def gen_tree_ensemble_classifier_binary():
+    # LightGBM-style binary export: weights only for class 0, negative weights, LOGISTIC.
+    rng = np.random.default_rng(3)
+    x = np.round(rng.normal(size=(16, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 8, 5, "class", 1)
+    node = helper.make_node("TreeEnsembleClassifier", ["X"], ["L", "P"], domain="ai.onnx.ml",
+                            classlabels_int64s=[0, 1], post_transform="LOGISTIC", **attrs)
+    model = _ml_model(node, [16, 5], [helper.make_tensor_value_info("L", TensorProto.INT64, None),
+                                      helper.make_tensor_value_info("P", TensorProto.FLOAT, None)])
+    save_test_case("tree_ensemble_classifier_binary", model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def gen_tree_ensemble_classifier_multi():
+    rng = np.random.default_rng(4)
+    x = np.round(rng.normal(size=(16, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 6, 5, "class", 3)
+    node = helper.make_node("TreeEnsembleClassifier", ["X"], ["L", "P"], domain="ai.onnx.ml",
+                            classlabels_int64s=[10, 20, 30], post_transform="SOFTMAX", **attrs)
+    model = _ml_model(node, [16, 5], [helper.make_tensor_value_info("L", TensorProto.INT64, None),
+                                      helper.make_tensor_value_info("P", TensorProto.FLOAT, None)])
+    save_test_case("tree_ensemble_classifier_multi", model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def gen_tree_ensemble_regressor_as_tensor():
+    # ai.onnx.ml opset 3: *_as_tensor attributes
+    rng = np.random.default_rng(5)
+    x = np.round(rng.normal(size=(8, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 5, 5, "target", 1)
+    for k in ("nodes_values", "target_weights"):
+        v = attrs.pop(k)
+        attrs[k + "_as_tensor"] = numpy_helper.from_array(np.array(v, dtype=np.float32), name=k)
+    node = helper.make_node("TreeEnsembleRegressor", ["X"], ["Y"], domain="ai.onnx.ml", n_targets=1,
+                            base_values_as_tensor=numpy_helper.from_array(np.array([0.75], dtype=np.float32), name="b"),
+                            **attrs)
+    model = _ml_model(node, [8, 5], [helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)])
+    model.opset_import[1].version = 3
+    save_test_case("tree_ensemble_regressor_as_tensor", model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def _gen_tree_regressor_agg(name, agg, seed):
+    rng = np.random.default_rng(seed)
+    x = np.round(rng.normal(size=(8, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 5, 5, "target", 2, one_target_per_leaf=True)
+    node = helper.make_node("TreeEnsembleRegressor", ["X"], ["Y"], domain="ai.onnx.ml",
+                            n_targets=2, aggregate_function=agg, **attrs)
+    model = _ml_model(node, [8, 5], [helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)])
+    save_test_case(name, model, {"X": x}, run_ort(model, {"X": x}))
+
+
+def gen_tree_ensemble_regressor_min():
+    _gen_tree_regressor_agg("tree_ensemble_regressor_min", "MIN", 6)
+
+
+def gen_tree_ensemble_regressor_max():
+    _gen_tree_regressor_agg("tree_ensemble_regressor_max", "MAX", 7)
+
+
+def gen_ml_zipmap():
+    """TreeEnsembleClassifier + ZipMap (CatBoost-style). ZipMap outputs a sequence of maps, which
+    cannot be stored as a tensor .pb, so expected values are written to JSON under testdata/ml/."""
+    import json
+    rng = np.random.default_rng(8)
+    x = np.round(rng.normal(size=(8, 5)), 2).astype(np.float32)
+    attrs = _random_forest_attrs(rng, 6, 5, "class", 3)
+    out = {}
+    for tag, lab_kw, labels in [("int64", {"classlabels_int64s": [10, 20, 30]}, [10, 20, 30]),
+                                ("string", {"classlabels_strings": ["a", "b", "c"]}, None)]:
+        if labels is None:
+            # string labels need an int64-labelled classifier feeding ZipMap's string keys
+            cls_kw = {"classlabels_int64s": [0, 1, 2]}
+        else:
+            cls_kw = lab_kw
+        tree = helper.make_node("TreeEnsembleClassifier", ["X"], ["L", "P"], domain="ai.onnx.ml",
+                                post_transform="SOFTMAX", **cls_kw, **attrs)
+        zm = helper.make_node("ZipMap", ["P"], ["M"], domain="ai.onnx.ml", **lab_kw)
+        graph = helper.make_graph(
+            [tree, zm], "zipmap_" + tag,
+            [helper.make_tensor_value_info("X", TensorProto.FLOAT, [8, 5])],
+            [helper.make_tensor_value_info("L", TensorProto.INT64, None)],
+        )
+        # declare the sequence-of-map output via the model's own inferred type
+        model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13), helper.make_opsetid("ai.onnx.ml", 1)])
+        model.ir_version = 8
+        key_t = TensorProto.INT64 if tag == "int64" else TensorProto.STRING
+        seq_type = helper.make_sequence_type_proto(helper.make_map_type_proto(key_t, helper.make_tensor_type_proto(TensorProto.FLOAT, [])))
+        model.graph.output.append(helper.make_value_info("M", seq_type))
+        d = os.path.join(BASE, "ml", "zipmap_" + tag)
+        os.makedirs(d, exist_ok=True)
+        onnx.save(model, os.path.join(d, "model.onnx"))
+        sess = ort.InferenceSession(model.SerializeToString())
+        label, maps = sess.run(["L", "M"], {"X": x})
+        json.dump({"input": x.ravel().tolist(), "shape": list(x.shape), "labels": label.tolist(),
+                   "maps": [{str(k): float(v) for k, v in m.items()} for m in maps]},
+                  open(os.path.join(d, "expected.json"), "w"))
+
+
+def gen_identity_graph_output():
+    # Identity producing a graph output must keep the declared output name.
+    node_a = helper.make_node("Relu", ["X"], ["T"])
+    node_b = helper.make_node("Identity", ["T"], ["Y"])
+    graph = helper.make_graph([node_a, node_b], "identity_out",
+                              [helper.make_tensor_value_info("X", TensorProto.FLOAT, [4])],
+                              [helper.make_tensor_value_info("Y", TensorProto.FLOAT, [4])])
+    model = make_model_simple(graph)
+    x = np.array([-1, 2, -3, 4], dtype=np.float32)
+    save_test_case("identity_graph_output", model, {"X": x}, run_ort(model, {"X": x}))
+
+
 if __name__ == "__main__":
     generators = [
         gen_add_broadcast, gen_sub_div, gen_matmul_2d, gen_gemm_bias,
@@ -1697,6 +1865,11 @@ if __name__ == "__main__":
         gen_equal_int64, gen_reduce_sum_int64, gen_slice_uint8, gen_pad_uint8,
         gen_cast_int8, gen_greater_float64, gen_split_int64, gen_tile_uint8,
         gen_expand_int64,
+        # ai.onnx.ml / graph-output regression
+        gen_tree_ensemble_regressor, gen_tree_ensemble_regressor_average,
+        gen_tree_ensemble_classifier_binary, gen_tree_ensemble_classifier_multi,
+        gen_tree_ensemble_regressor_as_tensor, gen_tree_ensemble_regressor_min,
+        gen_tree_ensemble_regressor_max, gen_ml_zipmap, gen_identity_graph_output,
     ]
     for gen in generators:
         name = gen.__name__.replace("gen_", "")

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 26,
+  "max_error": 7.453476914776047e-06,
+  "files": [
+    "adoption.onnx",
+    "length.onnx",
+    "features.json"
+  ],
+  "hashes": {
+    "adoption.onnx": "e612e67286658b84a39cef788629ad626d8e487b98794df2ab9aa5314d807ec5",
+    "length.onnx": "378962b4dd5143a69fcbb8dc392091366ef5c965f7c821bba83cd01d34cc6cc5"
+  },
+  "validation": "manual verified item-only migration"
+}

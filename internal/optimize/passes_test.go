@@ -219,3 +219,14 @@ func TestFusePadConvRejectsSharedOutput(t *testing.T) {
 		t.Fatal("shared Pad must not be fused")
 	}
 }
+
+func TestEliminateIdentityKeepsGraphOutputName(t *testing.T) {
+	relu := &ir.Node{OpType: "Relu", Inputs: []string{"x"}, Outputs: []string{"t"}}
+	id1 := &ir.Node{OpType: "Identity", Inputs: []string{"t"}, Outputs: []string{"u"}}
+	id2 := &ir.Node{OpType: "Identity", Inputs: []string{"u"}, Outputs: []string{"y"}}
+	g := &ir.Graph{Nodes: []*ir.Node{relu, id1, id2}, Outputs: []ir.TensorSpec{{Name: "y"}}}
+	eliminateIdentity(g)
+	if len(g.Nodes) != 2 || g.Outputs[0].Name != "y" || g.Nodes[1].Outputs[0] != "y" || g.Nodes[1].Inputs[0] != "t" {
+		t.Fatalf("unexpected graph after eliminateIdentity: %#v outputs=%v", g.Nodes, g.Outputs)
+	}
+}

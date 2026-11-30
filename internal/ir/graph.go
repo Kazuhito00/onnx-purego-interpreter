@@ -11,6 +11,7 @@ type AttrInt struct{ Value int64 }
 type AttrFloat struct{ Value float32 }
 type AttrString struct{ Value string }
 type AttrInts struct{ Value []int64 }
+type AttrStrings struct{ Value []string }
 type AttrFloats struct{ Value []float32 }
 type AttrTensor struct{ Value *Initializer }
 
@@ -23,6 +24,7 @@ func (AttrInt) attrValue()    {}
 func (AttrFloat) attrValue()  {}
 func (AttrString) attrValue() {}
 func (AttrInts) attrValue()   {}
+func (AttrStrings) attrValue() {}
 func (AttrFloats) attrValue() {}
 func (AttrTensor) attrValue() {}
 func (*AttrGraph) attrValue() {}
@@ -52,6 +54,16 @@ func (n *Node) GetAttrInt(name string, def int64) int64 {
 func (n *Node) GetAttrFloat(name string, def float32) float32 {
 	if v, ok := n.Attrs[name]; ok {
 		if a, ok := v.(AttrFloat); ok {
+			return a.Value
+		}
+	}
+	return def
+}
+
+// GetAttrStrings returns a string-list attribute or a default value.
+func (n *Node) GetAttrStrings(name string, def []string) []string {
+	if v, ok := n.Attrs[name]; ok {
+		if a, ok := v.(AttrStrings); ok {
 			return a.Value
 		}
 	}

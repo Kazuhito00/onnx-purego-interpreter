@@ -51,6 +51,7 @@ type AttrInt struct{ Value int64 }
 type AttrFloat struct{ Value float32 }
 type AttrString struct{ Value string }
 type AttrInts struct{ Value []int64 }
+type AttrStrings struct{ Value []string }
 type AttrFloats struct{ Value []float32 }
 type AttrTensor struct{ Value *Initializer }
 type AttrGraph struct{ Value *Graph }
@@ -59,6 +60,7 @@ func (AttrInt) attrValue()    {}
 func (AttrFloat) attrValue()  {}
 func (AttrString) attrValue() {}
 func (AttrInts) attrValue()   {}
+func (AttrStrings) attrValue() {}
 func (AttrFloats) attrValue() {}
 func (AttrTensor) attrValue() {}
 func (AttrGraph) attrValue()  {}

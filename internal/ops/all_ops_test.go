@@ -10,6 +10,9 @@ import (
 )
 
 var unitTestedOps = map[string]struct{}{
+	"ai.onnx.ml::TreeEnsembleRegressor":  {},
+	"ai.onnx.ml::TreeEnsembleClassifier": {},
+	"ai.onnx.ml::ZipMap":                 {},
 	"Abs":                   {},
 	"Acos":                  {},
 	"Acosh":                 {},

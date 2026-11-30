@@ -114,6 +114,13 @@ func eliminateIdentity(g *ir.Graph) {
 
 // replacePassthrough removes nodes that just pass input[0] to output[0].
 func replacePassthrough(g *ir.Graph, opType string) {
+	// A passthrough node that produces a graph output must stay: removing it would
+	// rename the user-visible output (or alias it to a graph input/initializer).
+	// グラフ出力を生成する passthrough ノードは残す(除去すると出力名が変わってしまうため)。
+	isGraphOutput := make(map[string]bool, len(g.Outputs))
+	for _, out := range g.Outputs {
+		isGraphOutput[out.Name] = true
+	}
 	for {
 		changed := false
 		for i, n := range g.Nodes {
@@ -122,6 +129,9 @@ func replacePassthrough(g *ir.Graph, opType string) {
 			}
 			inName := n.Inputs[0]
 			outName := n.Outputs[0]
+			if isGraphOutput[outName] {
+				continue
+			}
 			// Rewire all consumers
 			for _, other := range g.Nodes {
 				for j, inp := range other.Inputs {

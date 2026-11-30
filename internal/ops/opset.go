@@ -9,6 +9,11 @@ func RegisterAll(r *Registry, config ...*KernelConfig) {
 	} else {
 		kc = DefaultKernelConfig()
 	}
+	// ai.onnx.ml tree ensembles
+	r.Register("ai.onnx.ml::TreeEnsembleRegressor", opTreeEnsembleRegressor)
+	r.Register("ai.onnx.ml::TreeEnsembleClassifier", opTreeEnsembleClassifier)
+	r.Register("ai.onnx.ml::ZipMap", opZipMap)
+
 	// Math ops
 	r.Register("Add", opAdd)
 	r.Register("Sub", opSub)

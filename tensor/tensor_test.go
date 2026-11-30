@@ -129,3 +129,19 @@ func TestDenseInt64(t *testing.T) {
 		t.Errorf("expected 20, got %d", d.At(1))
 	}
 }
+
+func TestMapSequence(t *testing.T) {
+	m := NewMapSequenceInt64([]int64{7, 8}, []float32{1, 2, 3, 4}, 2)
+	if m.DType() != DTypeUndefined || m.Len() != 2 || !m.Shape().Equal(Shape{2}) || m.KeysAreStrings() || m.NumKeys() != 2 {
+		t.Fatalf("unexpected metadata: %v", m)
+	}
+	c := m.Clone().(*MapSequence)
+	mm := c.Int64Maps()
+	if mm[0][7] != 1 || mm[1][8] != 4 || m.StringMaps() != nil {
+		t.Fatalf("maps=%v", mm)
+	}
+	s := NewMapSequenceString([]string{"x"}, []float32{9}, 1)
+	if !s.KeysAreStrings() || s.StringMaps()[0]["x"] != 9 || s.Int64Maps() != nil {
+		t.Fatal("string map sequence broken")
+	}
+}

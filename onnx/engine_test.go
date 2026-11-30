@@ -810,6 +810,30 @@ func runNamedCase(t *testing.T, category, name string, tol float32) {
 	t.Logf("%s: PASS (max_diff=%.2e, %d elements, go_run=%.3fms)",
 		name, r.MaxDiff, r.Elements, r.GoRunMs)
 }
+func TestOpTreeEnsembleRegressor(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_regressor", defaultTol)
+}
+func TestOpTreeEnsembleRegressorAverage(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_regressor_average", defaultTol)
+}
+func TestOpTreeEnsembleClassifierBinary(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_classifier_binary", defaultTol)
+}
+func TestOpTreeEnsembleClassifierMulti(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_classifier_multi", defaultTol)
+}
+func TestOpTreeEnsembleRegressorAsTensor(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_regressor_as_tensor", defaultTol)
+}
+func TestOpTreeEnsembleRegressorMin(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_regressor_min", defaultTol)
+}
+func TestOpTreeEnsembleRegressorMax(t *testing.T) {
+	runNamedCase(t, "ops", "tree_ensemble_regressor_max", defaultTol)
+}
+func TestOpIdentityGraphOutput(t *testing.T) {
+	runNamedCase(t, "ops", "identity_graph_output", defaultTol)
+}
 func TestOpAddBroadcast(t *testing.T)     { runNamedCase(t, "ops", "add_broadcast", defaultTol) }
 func TestOpSubDiv(t *testing.T)           { runNamedCase(t, "ops", "sub_div", defaultTol) }
 func TestOpMatMul2D(t *testing.T)         { runNamedCase(t, "ops", "matmul_2d", defaultTol) }
