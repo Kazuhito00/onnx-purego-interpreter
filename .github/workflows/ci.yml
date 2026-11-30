@@ -21,6 +21,11 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
 
+      # Pin Python: the runner default (3.14/3.15) has no onnxruntime wheel yet.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - name: Build
         run: go build ./...
 
